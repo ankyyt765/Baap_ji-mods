@@ -45,7 +45,7 @@ export default function Overview({ user }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         <Kpi icon={Boxes} label="Total SKUs" value={data.total_skus} testid="kpi-skus" />
         <Kpi icon={Layers} label="Total Units" value={data.total_units.toLocaleString()} testid="kpi-units" />
         <Kpi icon={DollarSign} label="Inv. Value" value={`$${data.inventory_value.toLocaleString()}`} testid="kpi-value" />
