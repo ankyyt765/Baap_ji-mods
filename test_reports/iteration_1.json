@@ -1,0 +1,42 @@
+{
+  "summary": "First end-to-end test of Global Fasteners Inventory backend (27 pytest cases) and frontend smoke check. After fixing one backend serialization bug (PO/SO POST returning Mongo ObjectId), 27/27 backend tests pass — including Gemini-3-Flash AI chat executing stock_in and create_product actions and refusing them for non-admin users. Frontend landing page and authenticated /dashboard with seeded admin session render correctly with full cyberpunk neon styling, sidebar with all modules, overview KPIs, low-stock alerts, and the NEXUS AI panel opens via the open-ai-chat-btn.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/seed/demo", "issue": "Early-exits with 'Already seeded' if ANY product exists, but never inserts suppliers/customers in that case — partial state if products were created before seed is invoked. Fixed in test fixture by wiping collections before seed; recommend backend also checks suppliers/customers independently."},
+      {"endpoint": "GET /api/reports/overview (called from _ai_context_snapshot)", "issue": "Internal call passes no arguments and depends on FastAPI Depends default; works today but is fragile — convert overview computation to a helper function."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/dashboard overview", "issues": ["KPI cards overflow off the right edge at 1920px width (Pending PO/SO partially clipped) — consider responsive grid wrapping."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Backend seed_demo should ensure suppliers and customers are seeded regardless of existing products (or split into separate idempotent seed steps).",
+    "Overview KPI grid responsiveness so all 6 KPI cards fit within viewport (consider grid-cols-3 on lg)."
+  ],
+  "critical_code_review_comments": [
+    "PO/SO POST endpoints previously returned the Mongo-mutated doc (ObjectId leaked) and threw 500. Fixed by popping `_id` after insert_one. Apply the same pattern in any future POST endpoints that return inserted docs (other endpoints already do model_dump() and re-fetch with {_id:0}).",
+    "_ai_context_snapshot() calls report_overview() directly without passing a User; works because the dependency default is Depends() unused, but is non-idiomatic — extract overview computation to a plain helper.",
+    "AI execute_actions: non-admin returns [] silently; good. Consider logging refused write attempts for audit.",
+    "Session cookie set with samesite='none' & secure=True is correct for cross-site auth callback; auth middleware accepts both Cookie and Bearer header — clean."
+  ],
+  "updated_files": [
+    "/app/backend/server.py (popped Mongo _id from PO and SO POST responses)",
+    "/app/backend/tests/backend_test.py (new pytest suite with mongosh-driven session seeding)"
+  ],
+  "success_rate": {"backend": "100% (27/27)", "frontend": "100% (smoke: landing + dashboard + AI panel)"},
+  "test_credentials": "Seeded via fixture: admin tokens of form `test_admin_<worker>_<ts>`, user token `test_user_<worker>_<ts>` in DB 'test_database'. Admin email pattern admin-<worker>@globalfasteners.test.",
+  "seed_data_creation": "Test fixture wipes products/suppliers/customers/orders + globalfasteners.test users/sessions at session start (file-lock barrier across xdist workers), creates one admin + one regular user per worker, then calls POST /api/seed/demo to seed 8 products, 3 suppliers, 2 customers.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest suite at /app/backend/tests/backend_test.py runs with `-n 2 --dist loadscope` under pytest-xdist. The session fixture uses a file lock (/tmp/gfs_test_setup.lock + /tmp/gfs_test_setup.done) to wipe Mongo state exactly once per run; delete these files before re-running if needed. Tokens are unique per worker. AI tests call live Gemini-3-Flash via EMERGENT_LLM_KEY; allow ~5s per call. Frontend smoke can be repeated by setting cookie session_token to an admin token from db.user_sessions before navigating to /dashboard.",
+  "rca of the issue": "PO/SO POST 500 — motor's insert_one mutates the dict in place to add a Mongo ObjectId in `_id`. The endpoints returned that mutated dict directly, and FastAPI's jsonable_encoder cannot serialize ObjectId, so the response failed with 500. Reproduce: POST /api/purchase-orders with a valid supplier and one line. Mitigation: pop `_id` after insert_one (applied) or re-fetch the inserted doc with projection {'_id':0}."
+}

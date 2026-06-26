@@ -2,114 +2,357 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+/* === Global Fasteners — Cyberpunk Neon === */
+:root {
+    --bg-base: #050505;
+    --bg-surface: #0a0a0c;
+    --bg-elev: #0f0f12;
+    --neon-cyan: #00f0ff;
+    --neon-blue: #007aff;
+    --neon-red: #ff003c;
+    --neon-yellow: #fce205;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    --border-cyan: rgba(0, 240, 255, 0.2);
+    --border-cyan-strong: rgba(0, 240, 255, 0.6);
 }
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --background: 240 10% 2%;
+        --foreground: 210 40% 95%;
+        --card: 240 8% 4%;
+        --card-foreground: 210 40% 95%;
+        --popover: 240 8% 4%;
+        --popover-foreground: 210 40% 95%;
+        --primary: 186 100% 50%;
+        --primary-foreground: 240 10% 2%;
+        --secondary: 240 8% 8%;
+        --secondary-foreground: 210 40% 95%;
+        --muted: 240 8% 10%;
+        --muted-foreground: 215 16% 56%;
+        --accent: 240 8% 10%;
+        --accent-foreground: 186 100% 50%;
+        --destructive: 348 100% 50%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 186 100% 50% / 0.2;
+        --input: 240 8% 6%;
+        --ring: 186 100% 50%;
+        --chart-1: 186 100% 50%;
+        --chart-2: 212 100% 50%;
+        --chart-3: 50 100% 56%;
+        --chart-4: 348 100% 50%;
+        --chart-5: 270 100% 60%;
+        --radius: 0rem;
     }
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
+* {
+    border-color: hsl(var(--border));
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
+html,
+body,
+#root {
+    min-height: 100vh;
+    background: var(--bg-base);
+}
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+body {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-base);
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: "Unbounded", "JetBrains Mono", monospace;
+    letter-spacing: -0.02em;
+}
+
+.font-mono {
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* CRT scanline overlay */
+.scanlines::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 240, 255, 0.025) 2px,
+        rgba(0, 240, 255, 0.025) 3px
+    );
+    mix-blend-mode: screen;
+}
+
+/* Grain */
+.grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 49;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Neon Glow */
+.neon-text {
+    color: var(--neon-cyan);
+    text-shadow:
+        0 0 8px rgba(0, 240, 255, 0.6),
+        0 0 18px rgba(0, 240, 255, 0.3);
+}
+
+.neon-text-red {
+    color: var(--neon-red);
+    text-shadow: 0 0 8px rgba(255, 0, 60, 0.6);
+}
+
+.neon-border {
+    border: 1px solid var(--border-cyan);
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.05),
+        0 0 18px rgba(0, 240, 255, 0.08);
+}
+
+.neon-border-strong {
+    border: 1px solid var(--border-cyan-strong);
+    box-shadow:
+        0 0 22px rgba(0, 240, 255, 0.25),
+        inset 0 0 18px rgba(0, 240, 255, 0.05);
+}
+
+/* Glass panel */
+.glass {
+    background: rgba(10, 10, 12, 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border-cyan);
+}
+
+/* Grid background */
+.grid-bg {
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center;
+}
+
+/* Custom selection */
+::selection {
+    background: var(--neon-cyan);
+    color: var(--bg-base);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.25);
+    border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.55);
+}
+
+/* Buttons */
+.btn-neon {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    padding: 0.55rem 1.1rem;
+    transition:
+        background-color 200ms,
+        color 200ms,
+        box-shadow 200ms,
+        transform 200ms;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+    cursor: pointer;
+}
+.btn-neon:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-base);
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.55);
+}
+.btn-neon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-neon-red {
+    background: transparent;
+    color: var(--neon-red);
+    border: 1px solid var(--neon-red);
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    padding: 0.55rem 1.1rem;
+    transition: all 200ms;
+    box-shadow: 0 0 12px rgba(255, 0, 60, 0.15);
+}
+.btn-neon-red:hover {
+    background: var(--neon-red);
+    color: #fff;
+    box-shadow: 0 0 24px rgba(255, 0, 60, 0.55);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.9rem;
+    transition: color 200ms;
+}
+.btn-ghost:hover {
+    color: var(--neon-cyan);
+}
+
+/* Inputs */
+.input-neon {
+    background: var(--bg-base);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    color: var(--text-primary);
+    font-family: "JetBrains Mono", monospace;
+    padding: 0.55rem 0.85rem;
+    width: 100%;
+    transition: border-color 200ms, box-shadow 200ms;
+}
+.input-neon:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+/* KPI Card */
+.kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-cyan);
+    border-top: 2px solid var(--neon-cyan);
+    padding: 1rem 1.1rem;
+    position: relative;
+    transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+}
+.kpi-card:hover {
+    border-color: var(--border-cyan-strong);
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.18);
+}
+.kpi-card.alert {
+    border-top-color: var(--neon-red);
+}
+.kpi-card.alert:hover {
+    box-shadow: 0 0 24px rgba(255, 0, 60, 0.2);
+}
+
+/* Table */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+}
+.tbl th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--border-cyan);
+}
+.tbl td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+    color: var(--text-primary);
+}
+.tbl tr:hover td {
+    background: rgba(0, 240, 255, 0.04);
+}
+.tbl .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pulse */
+@keyframes pulse-neon {
+    0%, 100% {
+        box-shadow:
+            0 0 12px rgba(0, 240, 255, 0.3),
+            inset 0 0 8px rgba(0, 240, 255, 0.1);
+    }
+    50% {
+        box-shadow:
+            0 0 24px rgba(0, 240, 255, 0.6),
+            inset 0 0 14px rgba(0, 240, 255, 0.2);
     }
 }
+.pulse-neon {
+    animation: pulse-neon 2.4s ease-in-out infinite;
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        opacity: 0.6;
+    }
+}
+.flicker {
+    animation: flicker 6s infinite;
+}
+
+@keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+.scan-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    box-shadow: 0 0 14px var(--neon-cyan);
+    animation: scan-line 6s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.7rem;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: "JetBrains Mono", monospace;
+}
+.badge-cyan { color: var(--neon-cyan); border-color: var(--neon-cyan); }
+.badge-red { color: var(--neon-red); border-color: var(--neon-red); }
+.badge-yellow { color: var(--neon-yellow); border-color: var(--neon-yellow); }
+.badge-green { color: #10ffaa; border-color: #10ffaa; }
+.badge-blue { color: var(--neon-blue); border-color: var(--neon-blue); }
