@@ -1,0 +1,128 @@
+{
+  "theme": "dark",
+  "archetype": "7_Electric_Neon",
+  "typography": {
+    "headings": {
+      "fontFamily": "Unbounded, sans-serif",
+      "weights": ["400", "700", "900"],
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "fontFamily": "'JetBrains Mono', monospace",
+      "weights": ["400", "500"]
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "small": "text-sm",
+      "xs": "text-xs"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#0A0A0C",
+      "surfaceGlass": "rgba(10, 10, 12, 0.7)"
+    },
+    "primary": {
+      "DEFAULT": "#00F0FF",
+      "glow": "rgba(0, 240, 255, 0.5)",
+      "hover": "#4DFFFF",
+      "foreground": "#050505"
+    },
+    "secondary": {
+      "DEFAULT": "#007AFF",
+      "glow": "rgba(0, 122, 255, 0.5)",
+      "foreground": "#FFFFFF"
+    },
+    "accent": {
+      "danger": "#FF003C",
+      "warning": "#FCE205"
+    },
+    "text": {
+      "primary": "#E2E8F0",
+      "secondary": "#94A3B8",
+      "muted": "#475569",
+      "neon": "#00F0FF"
+    },
+    "border": {
+      "default": "rgba(0, 240, 255, 0.2)",
+      "highlight": "rgba(0, 240, 255, 0.8)",
+      "subtle": "rgba(255, 255, 255, 0.05)"
+    }
+  },
+  "surfaces": {
+    "cards": "bg-[#0A0A0C] border border-[#00F0FF]/20 shadow-[0_0_15px_rgba(0,240,255,0.05)] hover:border-[#00F0FF]/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] transition-all duration-300 rounded-none",
+    "glass": "bg-[#0A0A0C]/70 backdrop-blur-xl border border-[#00F0FF]/20 rounded-none",
+    "inputs": "bg-[#050505] border border-[#00F0FF]/30 text-[#E2E8F0] font-mono focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] focus:shadow-[0_0_10px_rgba(0,240,255,0.3)] rounded-none",
+    "ai_panel": "bg-[#0A0A0C]/90 backdrop-blur-2xl border-l border-[#00F0FF]/50 shadow-[-10px_0_30px_rgba(0,240,255,0.1)] relative overflow-hidden rounded-none"
+  },
+  "layout": {
+    "spacing": "Generous on landing (p-12, p-24), dense and compact on dashboard (p-4, gap-4).",
+    "grid": "Bento 'Control Room' grid for dashboards: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-transparent border border-[#00F0FF] text-[#00F0FF] hover:bg-[#00F0FF] hover:text-[#050505] shadow-[0_0_10px_rgba(0,240,255,0.2)] hover:shadow-[0_0_20px_rgba(0,240,255,0.6)] font-mono uppercase tracking-wider text-sm py-2 px-4 transition-all duration-200 rounded-none",
+      "danger": "bg-transparent border border-[#FF003C] text-[#FF003C] hover:bg-[#FF003C] hover:text-[#050505] shadow-[0_0_10px_rgba(255,0,60,0.2)] hover:shadow-[0_0_20px_rgba(255,0,60,0.6)] font-mono uppercase tracking-wider text-sm py-2 px-4 transition-all duration-200 rounded-none",
+      "ghost": "bg-transparent text-[#94A3B8] hover:text-[#00F0FF] font-mono tracking-wider text-sm py-2 px-4 transition-colors duration-200"
+    },
+    "ai_chat": {
+      "user_message": "bg-[#007AFF]/20 border border-[#007AFF]/50 text-[#E2E8F0] rounded-none p-3 ml-8 font-mono text-sm",
+      "ai_message": "bg-[#00F0FF]/10 border border-[#00F0FF]/30 text-[#00F0FF] rounded-none p-3 mr-8 font-mono text-sm shadow-[0_0_10px_rgba(0,240,255,0.05)]",
+      "input_container": "border-t border-[#00F0FF]/30 bg-[#050505] p-4"
+    },
+    "kpi_cards": "Use flat solid surfaces. Minimal border radius (rounded-none). Top border strictly highlighted with neon color to denote active status (border-t-2 border-t-[#00F0FF] or border-t-[#FF003C] for alerts).",
+    "tables": "Dense. Border-collapse layout with border-b border-[#00F0FF]/20. Hover row bg-[#00F0FF]/5. Use monospace font for numbers."
+  },
+  "effects": {
+    "scanlines": "Add a CSS repeating-linear-gradient overlay to the background for a CRT effect. E.g., repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 2px, rgba(0, 240, 255, 0.03) 4px).",
+    "glow": "Use drop-shadow on icons and text: drop-shadow-[0_0_8px_rgba(0,240,255,0.5)].",
+    "noise": "Apply a subtle film grain/noise texture over the background to break digital flatness."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_landing",
+        "url": "https://images.pexels.com/photos/28122495/pexels-photo-28122495.jpeg",
+        "description": "Cyberpunk city neon alleyway for landing page hero background. Apply a very dark overlay (bg-black/80) to make the glowing UI pop over it."
+      },
+      {
+        "category": "inventory_item_fastener",
+        "url": "https://images.unsplash.com/photo-1564226591723-659ff3852b2a",
+        "description": "Macro shot of stainless steel bolts and screws. Use for default product images in catalog."
+      },
+      {
+        "category": "inventory_item_tools",
+        "url": "https://images.unsplash.com/photo-1605701249987-f0bb9b505d06",
+        "description": "Silver and black metal tools. Alternative product image."
+      },
+      {
+        "category": "warehouse_background",
+        "url": "https://images.pexels.com/photos/14944690/pexels-photo-14944690.jpeg",
+        "description": "Dark illuminated warehouse corridor. Perfect for login page background or admin dashboard backdrop with low opacity."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "Technical, sharp edges, 1px stroke-width. Use drop-shadow for neon glow."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Dark Cyberpunk Neon aesthetic (Archetype 7). The base background is deep black (#050505), with dark indigo/gray surface (#0A0A0C).",
+    "Accent everything with Electric Cyan (#00F0FF) and neon blue. DO NOT USE PURPLE OR VIOLET GRADIENTS.",
+    "Fonts MUST be JetBrains Mono for body/data/tables, and Unbounded for headings. Add the Google Fonts link in index.html.",
+    "Apply 'Neo-Brutalist/Retro-Terminal' shapes: use rounded-none everywhere to maintain an aggressive, industrial, technical feel.",
+    "All buttons must have a transparent background with a solid neon border and text, which fills with color and intensely glows on hover (use the provided button component classes).",
+    "Implement the 'Control Room' grid layout for the dashboard. Tight gaps (gap-4). Every pixel must be utilized with density.",
+    "For the AI assistant panel: make it a sliding sidebar or floating widget with a strong glassmorphism blur and an intense left border glow (#00F0FF/50). The AI messages should glow slightly.",
+    "Implement KPI cards with a 1px border (#00F0FF/20). Add a 2px top border in bright cyan or red (if warning/low stock).",
+    "For data tables, stick to pure technical presentation: Monospace font, left-aligned, right-aligned numbers, subtle cyan row hovers.",
+    "The login landing page should feature the 'warehouse_background' with a heavy dark gradient overlay to ensure text contrast, styled with a high-tech terminal login prompt.",
+    "CRITICAL: All interactive and key informational elements MUST include a 'data-testid' attribute to facilitate robust automated testing. Use kebab-case, e.g., 'data-testid=\"login-submit-button\"'.",
+    "CRITICAL: You are writing .js files, NOT .tsx files. Do not use TypeScript syntax in React components."
+  ]
+}
